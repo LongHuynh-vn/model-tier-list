@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Model Tier List</title>
+<meta name="theme-color" content="#000000">
+<style>
+@font-face{font-family:Inter;src:url(inter.woff2) format('woff2');font-weight:100 900;font-display:swap}
+*{box-sizing:border-box}
+:root{color-scheme:dark;font:16px Inter,Arial,sans-serif;background:#000;color:white;--line:#303033;--muted:#aaaab1;--bg:#141414;--pad:clamp(10px,1.1vw,22px)}
+body,h1,h2,p{margin:0}footer .line{flex-wrap:wrap}body{overflow-x:hidden}body,button,input,select{font-family:Inter,Arial,sans-serif}
+button,select{cursor:pointer}button,input,select{border:1px solid var(--line);border-radius:8px;min-height:38px;font-size:.88rem;color:white;padding:8px 13px;background:#19191b;min-width:0;font-weight:560}
+button{display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;transition:background .12s}
+button:hover{background:#29292c}button:disabled{opacity:.34;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:2px solid #90c6ff;outline-offset:2px}
+.primary,.primary:hover{color:#090909;background:white;border-color:white;font-weight:680}.primary:hover{background:#dedee2}
+.icon{display:inline-block;width:18px;height:18px;pointer-events:none;flex:none}.primary .icon{filter:invert(1)}
+.plain{background:none;border-color:transparent;padding:7px;min-width:35px}.plain:hover{background:#232326}
+h1{font-size:clamp(18px,1.65vw,26px);font-weight:765;letter-spacing:-.05em;white-space:nowrap}
+h2{font-size:1.16rem;font-weight:700;letter-spacing:-.035em}
+header,footer,.line,.actions{display:flex;align-items:center;gap:9px}
+header,footer{justify-content:space-between}header{min-height:70px}footer{min-height:72px;flex-wrap:wrap}
+.actions{gap:5px}.spacer{flex:1}.muted,small{font-size:.82rem;color:var(--muted);line-height:1.45}
+main{width:100%;margin:auto;padding:0 var(--pad) 4px;max-width:2050px;container-type:inline-size}
+#layout{display:flex;align-items:flex-start}
+#stage{min-width:0;flex:1}
+#board{display:grid;gap:max(2px,.028em);font-size:clamp(62px,min(9.95cqw,calc((100svh - 166px)/7)),200px)}
+.row{display:flex;min-width:0;background:#141414;min-height:1em;position:relative}
+.rank{flex:0 0 .99em;width:.99em;align-self:stretch;border:0;border-radius:0;font-size:inherit;padding:0;min-height:0;overflow:hidden;color:black;letter-spacing:-.024em;font-weight:900;line-height:1;user-select:none}
+.rank span{font-size:.48em;letter-spacing:-.045em;padding-right:.04em}
+.rank:hover{filter:brightness(1.09)}
+.zone{display:flex;flex-flow:row wrap;flex:1;align-items:center;align-content:center;gap:.07em;padding:.064em .074em;min-width:0}
+.tile{border:0;flex:none;background:black;display:flex;align-items:center;justify-content:flex-start;min-height:0;height:.735em;padding:0 .184em;gap:.114em;border-radius:.052em;font-size:inherit;max-width:100%;user-select:none;-webkit-user-select:none;touch-action:none;position:relative;overflow:hidden}
+.tile:hover{background:#050505;box-shadow:inset 0 0 0 1px #555}
+.tile img,.item img,.brand{width:.34em;height:.34em;flex:none;pointer-events:none;object-fit:contain;user-select:none}
+img.openai{padding:.056em}.tile span{font-size:.233em;font-weight:800;line-height:1.17;letter-spacing:-.042em;white-space:nowrap;pointer-events:none;transform-origin:left center}
+.tile.selected,.item.selected{box-shadow:inset 0 0 0 2px #fff;background:#222}
+.row.drop .zone,.row:focus-visible .zone{background:#252526;outline:2px solid #888;outline-offset:-2px}
+.tile.before:before,.tile.after:after{content:'';position:absolute;inset:0 auto 0 0;width:4px;background:white}
+.tile.after:after{inset:0 0 0 auto}
+.ghost{position:fixed;z-index:20;opacity:.94;pointer-events:none;box-shadow:0 5px 24px #000b,0 0 0 1px #777;transform:rotate(-2deg);width:max-content}
+.dragging{opacity:.35}body.moving{cursor:grabbing;user-select:none}
+#catalog{position:sticky;top:0;width:clamp(295px,25vw,410px);height:100svh;border-left:1px solid var(--line);background:#101011;display:flex;flex-direction:column;padding:0 15px 14px;gap:10px;z-index:3}
+#catalog header{min-height:58px}#catalog input,#catalog select{width:100%;min-height:40px}
+#results{overflow:auto;scrollbar-width:thin;flex:1;overscroll-behavior:contain}
+.item{border:0;display:flex;width:100%;justify-content:flex-start;text-align:left;background:transparent;padding:8px 5px;min-height:45px;gap:9px;white-space:normal;touch-action:pan-y}
+.item img{width:25px;height:25px}.item img.openai{padding:4px}
+.item span{flex:1;overflow-wrap:anywhere;letter-spacing:-.025em;font-weight:640}
+.item small{background:#262629;color:#ccc;padding:2px 6px;border-radius:5px}
+#tray{display:flex;flex-wrap:wrap;font-size:86px;background:#141414;gap:6px;padding:8px;margin-bottom:12px}
+#tray.drop{outline:2px dashed #bbb}#trayLabel{margin:8px 0 10px}
+dialog{background:#161617;border:1px solid #343438;color:white;width:min(450px,94vw);padding:20px;border-radius:18px;box-shadow:0 12px 64px #0007}
+dialog::backdrop{background:#000b;backdrop-filter:blur(4px)}
+dialog h2{overflow-wrap:anywhere;min-width:0}dialog header{min-height:0;margin-bottom:17px}
+form{display:flex;flex-direction:column;gap:14px}label{font-size:.86rem;color:#ccc;display:grid;gap:7px}
+label input,label select{display:block;width:100%;min-height:43px;background:#090909;color:white;font-size:1rem}
+input[type=color]{height:46px;padding:4px}.danger{color:#ff9797}.tiers{display:flex;gap:6px;flex-wrap:wrap}
+.tiers button{min-width:41px;padding:6px 11px;font-weight:800;border:0;color:black}
+.tiers button:hover{outline:2px solid white}.tiers button.chosen{box-shadow:inset 0 0 0 2px black;outline:1px solid white}
+.tools button{justify-content:flex-start;min-height:46px;width:100%}.tools{gap:7px}
+#message{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);border-radius:10px;padding:11px 16px;font-weight:570;font-size:.9rem;max-width:90vw;background:#fafafa;color:#111;z-index:9;pointer-events:none;box-shadow:0 1px 15px #0005}
+#hint{font-size:.84rem;color:var(--muted)}[hidden]{display:none!important}
+#exit{position:fixed;top:10px;right:10px;opacity:.15;z-index:3}#exit:hover,#exit:focus{opacity:1}
+@media(hover:hover){body.focus #exit:not(:hover):not(:focus){opacity:0}}body.focus main{padding:0 0 0 1.0254vw;max-width:none;margin:1.27vw 0 .95vw}
+body.focus #board{font-size:9.765625vw;gap:.029em}
+body.focus .rank{flex-basis:.985em}
+body.focus main>header,body.focus footer,body.focus #catalog,body.focus #tray,body.focus #trayLabel{display:none}
+@media(min-width:1700px){header,footer{min-height:86px}}
+@media(max-width:980px){#hint{display:none}header{min-height:60px}.actions{gap:2px}footer{min-height:64px}footer .line{gap:6px}}
+@media(max-width:840px){
+#catalog{position:fixed;inset:auto 0 0;width:100%;height:52svh;border-radius:18px 18px 0 0;border:1px solid var(--line);box-shadow:0 -16px 70px #000b;gap:6px}
+#catalog header{min-height:42px}
+body.browsing{padding-bottom:54svh}body.browsing #message{bottom:53svh}
+#board{font-size:clamp(64px,10.3cqw,88px)}.rank{flex-basis:.88em}
+}
+@media(max-width:610px){
+#board{font-size:64px;gap:3px}.rank{flex-basis:.79em}.rank span{font-size:.43em}
+.zone{gap:5px;padding:6px}.tile{height:.69em}.tile span{font-size:.226em}
+body:not(.focus) .row{min-height:calc((100svh - 160px) / 8)}
+body.focus #board{font-size:max(52px,9.76vw)}
+header .primary{padding:8px 10px}header h1{font-size:17px}.plain{min-width:30px;padding:5px}
+#tray{font-size:64px}.desk{display:none!important}footer button{padding:8px 10px}footer{justify-content:center}
+}
+@media(max-width:500px){footer .line{width:100%;justify-content:space-between;gap:4px}footer button{padding:7px;gap:3px;font-size:13px}footer .icon{width:15px;height:15px}}
+@media(max-width:395px){#redo{display:none}footer button{font-size:13px;padding:6px}#browse .icon{display:none}.actions{gap:0}h1{letter-spacing:-.06em}}
+
+#catalog{width:clamp(340px,27vw,455px);gap:8px;overflow:auto}
+#catalog header{min-height:50px}
+#scopes{display:flex;padding:3px;background:#222225;border-radius:10px;gap:2px}
+#scopes button{flex:1;background:transparent;color:#c2c2cb;font-size:.85rem;min-height:33px;padding:5px 2px;border:0;border-radius:7px}
+#scopes button[aria-pressed=true]{color:#111;background:#f5f5f5;font-weight:700}
+#selectors select{flex:1;width:auto;text-overflow:ellipsis;padding:7px 6px}
+#selectors #filter{flex:1.55}
+#catalog #only{width:16px;min-height:16px;height:16px;accent-color:white;margin:0}
+#releaseTools label{display:flex;align-items:center;width:fit-content;cursor:pointer;padding:3px}
+#results{min-height:118px}
+#catalog .item span.byline{display:block;color:#a6a6af;font-weight:450;letter-spacing:0;font-size:.78rem;margin-top:3px}
+.period{font-size:.84rem;margin:0;position:sticky;top:0;padding:10px 5px 7px;background:#101011;color:#e5e5e7;font-weight:670;border-bottom:1px solid #2c2c30;z-index:1}
+.evidence{display:flex;gap:10px;align-items:center;justify-content:space-between}
+.evidence a{color:#abd2ff;font-size:.85rem}
+#china{border-color:#58585c;background:#242426}#china:hover{background:#363638}
+#queue{flex:none}
+@media(max-width:1180px){#hint{display:none}}
+@media(max-width:840px){#catalog{width:100%;height:min(78svh,640px);gap:6px;padding-bottom:max(12px,env(safe-area-inset-bottom))}#catalog header{min-height:40px}body.browsing{padding-bottom:min(78svh,640px)}body.browsing #message{bottom:auto;top:14px}}
+@media(max-width:610px){footer .line{display:grid;grid-template-columns:repeat(6,1fr);width:100%;gap:6px;padding:9px 0}footer button{grid-column:span 2}#add,#newTier{grid-column:span 3}#browse .icon{display:none}}
+@media(max-width:375px){footer button{font-size:12px;padding:6px 3px}}
+</style></head>
+<body>
+<div id="layout"><div id="stage"><main>
+<header><h1>Model Tier List</h1><div class="actions">
+<button class="plain" id="undo" data-icon="arrow-back-up" title="Undo (⌘Z)"></button>
+<button class="plain" id="redo" data-icon="arrow-forward-up" title="Redo (⇧⌘Z)"></button>
+<button class="plain" id="options" data-icon="settings" title="Board settings"></button>
+<button class="plain" id="view" data-icon="arrows-maximize" title="Show board only"></button>
+<button class="primary" data-icon="download" id="png" title="Download PNG"><span class="desk">Export PNG</span></button>
+</div></header>
+<div id="board" aria-label="Model rankings"></div>
+<footer><div class="line"><button id="start" title="Move the 12 original models to Unranked">Start fresh</button><button id="china" aria-controls="catalog">China 2026</button><button id="browse" data-icon="layout-grid">Model library</button><button id="add" title="Add model" data-icon="plus">Model</button><button id="newTier" title="Add tier" data-icon="plus">Tier</button></div><div id="hint"></div></footer>
+<div id="trayLabel" class="muted" hidden></div><div id="tray" hidden></div>
+</main></div>
+<aside id="catalog" hidden><header><h2>Model library</h2><button class="plain" id="close" data-icon="x" title="Close library"></button></header>
+<div id="scopes" role="group" aria-label="Release collection">
+<button id="cn">China 2026</button><button id="year">All 2026</button><button id="all">All years</button></div>
+<small id="caption"></small>
+<input type="search" id="search" placeholder="Search models or providers…" aria-label="Search models" autocomplete="off">
+<div class="line" id="selectors"><select id="filter" aria-label="Filter by provider"></select><select id="month" aria-label="Release month"></select></div>
+<div id="releaseTools"><label title="Hide previews, experiments and dated updates"><input type="checkbox" id="only"> Releases only</label></div>
+<div class="line"><small id="count"></small><span class="spacer"></span><button id="create" data-icon="plus">Add model</button></div>
+<div id="results"></div><button id="queue" title="Add all matching models that are not on your board yet">Add to Unranked</button>
+</aside></div>
+<button id="exit" class="plain" data-icon="arrows-minimize" title="Show tools (Esc)" hidden></button>
+<dialog id="dialog"><header><h2 id="heading"></h2><button class="plain" title="Close" data-icon="x" id="dismiss"></button></header><form id="form"></form></dialog>
+<div id="message" role="status" hidden></div>
+<script src="assets.js"></script><script src="models.js"></script><script src="app.js"></script>
+</body></html>

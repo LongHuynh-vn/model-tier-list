@@ -1,0 +1,125 @@
+﻿Release month,Provider,Model,Entry type,Source
+2026-12,Alibaba · Qwen,Qwen-SVG,Release,https://llmtimeline.org/alibaba
+2026-12,Alibaba · Qwen,Qwen4 35B-A3B,Release,https://docs.modelstudio.console.alibabacloud.com/en/model-studio/newly-released-models
+2026-12,DeepSeek,DeepSeek V4.1 Flash 1214,Update,https://api-docs.deepseek.com/updates/
+2026-12,MiniMax,MiniMax M4,Release,https://www.minimax.io/blog
+2026-12,StepFun,Step 5,Release,https://www.stepfun.com/news/step-5
+2026-11,Alibaba · Qwen,Qwen4 Max,Release,https://docs.modelstudio.console.alibabacloud.com/en/model-studio/newly-released-models
+2026-11,Alibaba · Qwen,Qwen4 Max Preview,Preview,https://docs.modelstudio.console.alibabacloud.com/en/model-studio/newly-released-models
+2026-11,Ant Group · Ling & Ring,Ling 3.2 Air,Release,https://llmtimeline.org/ant-group
+2026-11,Baidu · ERNIE,ERNIE 5.5 Flash Base,Release,https://llmtimeline.org/baidu
+2026-11,Meituan · LongCat,LongCat 2.5,Release,https://llmtimeline.org/meituan
+2026-11,Tencent · Hunyuan,Hy4,Release,https://llmtimeline.org/tencent
+2026-11,Tencent · Hunyuan,Hy4 Flash,Release,https://llmtimeline.org/tencent
+2026-11,Z.ai · Zhipu GLM,GLM-5.4,Release,https://z.ai/blog/glm-5.4
+2026-10,Ant Group · Ling & Ring,Ling 3.1 Flash 1019,Update,https://llmtimeline.org/ant-group
+2026-10,DeepSeek,DeepSeek V4.1 Flash 1017,Update,https://api-docs.deepseek.com/updates/
+2026-10,MiniMax,MiniMax M3.1 Flash,Release,https://www.minimax.io/blog
+2026-10,Moonshot · Kimi,Kimi K3.1 Pro,Release,https://www.kimi.com/en/blog/
+2026-10,Moonshot · Kimi,Kimi K3.1 Pro Highspeed,Release,https://llmtimeline.org/moonshot-ai
+2026-10,Z.ai · Zhipu GLM,GLM-Legal,Release,https://llmtimeline.org/zai
+2026-09,Alibaba · Qwen,Qwen3.8 Max 0902,Update,https://docs.modelstudio.console.alibabacloud.com/en/model-studio/newly-released-models
+2026-09,Alibaba · Qwen,Qwen3.8 Omni Flash,Release,https://docs.modelstudio.console.alibabacloud.com/en/model-studio/newly-released-models
+2026-09,Ant Group · Ling & Ring,Ling 3.1 Flash,Release,https://llmtimeline.org/ant-group
+2026-09,ByteDance · Seed,Seed 2.1 Lite,Release,https://console.volcengine.com/ark/region%3Acn-beijing/docs/agent-plan-personal-model-release
+2026-09,DeepSeek,DeepSeek V4.1 Flash,Release,https://api-docs.deepseek.com/updates/
+2026-09,Meituan · LongCat,LongCat 2.5 Preview,Preview,https://llmtimeline.org/meituan
+2026-09,MiniMax,MiniMax M3.1 Flash Preview,Preview,https://llmtimeline.org/minimax
+2026-09,Moonshot · Kimi,Kimi K2.8 Preview,Preview,https://www.kimi.com/code/docs/en/kimi-code/whats-new.html
+2026-09,StepFun,Step 5 Preview,Preview,https://llmtimeline.org/stepfun
+2026-09,Xiaomi · MiMo,MiMo V2.6 Flash,Release,https://llmtimeline.org/xiaomi
+2026-09,Xiaomi · MiMo,MiMo V2.6 Flash MOPD,Update,https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-MOPD/commits/main
+2026-09,Xiaomi · MiMo,MiMo V2.6 Pro,Release,https://llmtimeline.org/xiaomi
+2026-09,Xiaomi · MiMo,MiMo V2.6 Pro UltraSpeed,Release,https://openrouter.ai/xiaomi/mimo-v2.6-pro-ultraspeed?view=api
+2026-08,Alibaba · Qwen,Qwen3.8 2.4T-A95B,Release,https://github.com/QwenLM/Qwen3.8
+2026-08,Alibaba · Qwen,Qwen3.8 27B,Release,https://github.com/QwenLM/Qwen3.8
+2026-08,Alibaba · Qwen,Qwen3.8 Flash,Release,https://docs.modelstudio.console.alibabacloud.com/en/model-studio/newly-released-models
+2026-08,Alibaba · Qwen,Qwen3.8 Flash Next,Release,https://openrouter.ai/qwen/qwen3.8-flash-next-20260826
+2026-08,Alibaba · Qwen,Qwen3.8 Max,Release,https://docs.modelstudio.console.alibabacloud.com/en/model-studio/newly-released-models
+2026-08,Ant Group · Ling & Ring,Ling 3.0 Tiny,Release,https://llmtimeline.org/ant-group
+2026-08,DeepSeek,DeepSeek V4 Flash Vision Exp,Experimental,https://api-docs.deepseek.com/updates/
+2026-08,DeepSeek,DeepSeek V4 Pro 0813,Update,https://api-docs.deepseek.com/updates/
+2026-08,Meituan · LongCat,LongCat Flash Lite Sparse,Release,https://llmtimeline.org/meituan
+2026-08,Tencent · Hunyuan,Hy4 Preview,Preview,https://llmtimeline.org/tencent
+2026-08,Z.ai · Zhipu GLM,GLM-5.3,Release,https://z.ai/blog/glm-5.3
+2026-08,Z.ai · Zhipu GLM,GLM-5.3 Flash,Release,https://z.ai/blog/glm-5.3-flash
+2026-07,Alibaba · Qwen,Qwen3.7 Flash,Release,https://docs.modelstudio.console.alibabacloud.com/en/model-studio/newly-released-models
+2026-07,Ant Group · Ling & Ring,LLaDA 2.2 Flash,Release,https://llmtimeline.org/ant-group
+2026-07,Ant Group · Ling & Ring,Ling 3.0 Flash,Release,https://llmtimeline.org/ant-group
+2026-07,DeepSeek,DeepSeek V4 Flash 0731,Update,https://api-docs.deepseek.com/updates/
+2026-07,Moonshot · Kimi,Kimi K3,Release,https://www.kimi.com/en/blog/
+2026-07,Tencent · Hunyuan,Hy3,Release,https://llmtimeline.org/tencent
+2026-06,Alibaba · Qwen,Qwen3.7 Plus,Release,https://docs.modelstudio.console.alibabacloud.com/en/model-studio/newly-released-models
+2026-06,ByteDance · Seed,Seed 2.1 Pro,Release,https://seed.bytedance.com/en/seed_model_portfolio
+2026-06,ByteDance · Seed,Seed 2.1 Pro Preview,Preview,https://seed.bytedance.com/en/blog/seed-2-1-preview-model-release-on-arena
+2026-06,ByteDance · Seed,Seed 2.1 Turbo,Release,https://seed.bytedance.com/en/seed_model_portfolio
+2026-06,Meituan · LongCat,LongCat 2.0,Release,https://llmtimeline.org/meituan
+2026-06,MiniMax,MiniMax M3,Release,https://www.minimax.io/blog
+2026-06,Moonshot · Kimi,Kimi K2.7 Code,Release,https://openrouter.ai/moonshotai/kimi-k2.7-code-20260612
+2026-06,Xiaomi · MiMo,MiMo V2.5 Pro UltraSpeed,Release,https://llmtimeline.org/xiaomi
+2026-06,Z.ai · Zhipu GLM,GLM-5.2,Release,https://z.ai/blog/glm-5.2
+2026-05,Alibaba · Qwen,Qwen3.7 Max,Release,https://docs.modelstudio.console.alibabacloud.com/en/model-studio/newly-released-models
+2026-05,Alibaba · Qwen,Qwen3.7 Max Preview,Preview,https://docs.modelstudio.console.alibabacloud.com/en/model-studio/newly-released-models
+2026-05,Ant Group · Ling & Ring,Ring 2.6 1T,Release,https://llmtimeline.org/ant-group
+2026-05,Baidu · ERNIE,ERNIE 5.1,Release,https://llmtimeline.org/baidu
+2026-05,StepFun,Step 3.7 Flash,Release,https://llmtimeline.org/stepfun
+2026-04,Alibaba · Qwen,Qwen3.6 27B,Release,https://github.com/QwenLM/Qwen3.8
+2026-04,Alibaba · Qwen,Qwen3.6 35B-A3B,Release,https://github.com/QwenLM/Qwen3.8
+2026-04,Alibaba · Qwen,Qwen3.6 Flash,Release,https://docs.modelstudio.console.alibabacloud.com/en/model-studio/newly-released-models
+2026-04,Alibaba · Qwen,Qwen3.6 Max Preview,Preview,https://docs.modelstudio.console.alibabacloud.com/en/model-studio/newly-released-models
+2026-04,Alibaba · Qwen,Qwen3.6 Plus,Release,https://docs.modelstudio.console.alibabacloud.com/en/model-studio/newly-released-models
+2026-04,Ant Group · Ling & Ring,LLaDA 2.0 Uni,Release,https://llmtimeline.org/ant-group
+2026-04,Ant Group · Ling & Ring,Ling 2.6 1T,Release,https://llmtimeline.org/ant-group
+2026-04,Ant Group · Ling & Ring,Ling 2.6 Flash,Release,https://llmtimeline.org/ant-group
+2026-04,DeepSeek,DeepSeek V4 Flash,Release,https://api-docs.deepseek.com/updates/
+2026-04,DeepSeek,DeepSeek V4 Pro,Release,https://api-docs.deepseek.com/updates/
+2026-04,Moonshot · Kimi,Kimi K2.6,Release,https://www.kimi.com/en/blog/
+2026-04,Tencent · Hunyuan,Hy3 Preview,Preview,https://llmtimeline.org/tencent
+2026-04,Xiaomi · MiMo,MiMo V2.5,Release,https://llmtimeline.org/xiaomi
+2026-04,Xiaomi · MiMo,MiMo V2.5 Pro,Release,https://llmtimeline.org/xiaomi
+2026-04,Z.ai · Zhipu GLM,GLM-5.1,Release,https://z.ai/blog/glm-5.1
+2026-04,Z.ai · Zhipu GLM,GLM-5V Turbo,Release,https://openrouter.ai/z-ai/glm-5v-turbo
+2026-03,Alibaba · Qwen,Qwen3.5 0.8B,Release,https://github.com/QwenLM/Qwen3.8
+2026-03,Alibaba · Qwen,Qwen3.5 2B,Release,https://github.com/QwenLM/Qwen3.8
+2026-03,Alibaba · Qwen,Qwen3.5 4B,Release,https://github.com/QwenLM/Qwen3.8
+2026-03,Alibaba · Qwen,Qwen3.5 9B,Release,https://github.com/QwenLM/Qwen3.8
+2026-03,Alibaba · Qwen,Qwen3.5 Max Preview,Preview,https://qwen.ai/blog?id=qwen3.5-max-preview
+2026-03,Alibaba · Qwen,Qwen3.5 Omni Flash,Release,https://docs.modelstudio.console.alibabacloud.com/en/model-studio/newly-released-models
+2026-03,Alibaba · Qwen,Qwen3.5 Omni Plus,Release,https://docs.modelstudio.console.alibabacloud.com/en/model-studio/newly-released-models
+2026-03,Baidu · ERNIE,Qianfan OCR,Release,https://llmtimeline.org/baidu
+2026-03,Meituan · LongCat,LongCat Flash Omni 2603,Release,https://llmtimeline.org/meituan
+2026-03,Meituan · LongCat,LongCat Flash Prover,Release,https://llmtimeline.org/meituan
+2026-03,Meituan · LongCat,LongCat Next,Release,https://llmtimeline.org/meituan
+2026-03,MiniMax,MiniMax M2.7,Release,https://www.minimax.io/blog
+2026-03,Xiaomi · MiMo,MiMo V2 Omni,Release,https://llmtimeline.org/xiaomi
+2026-03,Xiaomi · MiMo,MiMo V2 Pro,Release,https://llmtimeline.org/xiaomi
+2026-03,Z.ai · Zhipu GLM,GLM-5 Turbo,Release,https://llmtimeline.org/zai
+2026-02,Alibaba · Qwen,Qwen3 Coder Next,Release,https://llmtimeline.org/alibaba
+2026-02,Alibaba · Qwen,Qwen3.5 122B-A10B,Release,https://github.com/QwenLM/Qwen3.8
+2026-02,Alibaba · Qwen,Qwen3.5 27B,Release,https://github.com/QwenLM/Qwen3.8
+2026-02,Alibaba · Qwen,Qwen3.5 35B-A3B,Release,https://github.com/QwenLM/Qwen3.8
+2026-02,Alibaba · Qwen,Qwen3.5 397B-A17B,Release,https://github.com/QwenLM/Qwen3.8
+2026-02,Alibaba · Qwen,Qwen3.5 Flash,Release,https://docs.modelstudio.console.alibabacloud.com/en/model-studio/newly-released-models
+2026-02,Alibaba · Qwen,Qwen3.5 Plus,Release,https://docs.modelstudio.console.alibabacloud.com/en/model-studio/newly-released-models
+2026-02,Ant Group · Ling & Ring,LLaDA 2.1,Release,https://llmtimeline.org/ant-group
+2026-02,Ant Group · Ling & Ring,Ling 2.5 1T,Release,https://llmtimeline.org/ant-group
+2026-02,Ant Group · Ling & Ring,Ming Flash Omni 2.0,Release,https://llmtimeline.org/ant-group
+2026-02,Ant Group · Ling & Ring,Ring 2.5 1T,Release,https://llmtimeline.org/ant-group
+2026-02,ByteDance · Seed,Seed 2.0 Code,Release,https://developer.volcengine.com/articles/7610285824933445675
+2026-02,ByteDance · Seed,Seed 2.0 Lite,Release,https://seed.bytedance.com/en/seed_model_portfolio
+2026-02,ByteDance · Seed,Seed 2.0 Mini,Release,https://seed.bytedance.com/en/seed_model_portfolio
+2026-02,ByteDance · Seed,Seed 2.0 Pro,Release,https://seed.bytedance.com/en/seed_model_portfolio
+2026-02,Meituan · LongCat,LongCat Flash Lite,Release,https://llmtimeline.org/meituan
+2026-02,MiniMax,MiniMax M2.5,Release,https://www.minimax.io/blog
+2026-02,StepFun,Step 3.5 Flash,Release,https://llmtimeline.org/stepfun
+2026-02,Z.ai · Zhipu GLM,GLM-5,Release,https://llmtimeline.org/zai
+2026-02,Z.ai · Zhipu GLM,GLM-OCR,Release,https://theaidatabase.com/m/zhipu-ai-glm-ocr.html
+2026-01,Alibaba · Qwen,Qwen3 Max Thinking,Release,https://llmtimeline.org/alibaba
+2026-01,Baidu · ERNIE,ERNIE 5.0 (Jan update),Update,https://ir.baidu.com/static-files/cd96c440-1fbc-4346-9d47-4248b2ef77c0#page=89
+2026-01,DeepSeek,DeepSeek OCR 2,Release,https://github.com/deepseek-ai/DeepSeek-OCR
+2026-01,Meituan · LongCat,LongCat Flash Thinking 2601,Release,https://llmtimeline.org/meituan
+2026-01,Meituan · LongCat,LongCat Flash Thinking ZigZag,Release,https://llmtimeline.org/meituan
+2026-01,MiniMax,MiniMax M2-her,Release,https://openrouter.ai/minimax/minimax-m2-her-20260123
+2026-01,Moonshot · Kimi,Kimi K2.5,Release,https://www.kimi.com/en/blog/
+2026-01,StepFun,Step3-VL 10B,Release,https://llmtimeline.org/stepfun
+2026-01,Z.ai · Zhipu GLM,GLM-4.7 Flash,Release,https://vercel.com/ai-gateway/models/zai/glm-4.7-flash
