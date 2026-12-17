@@ -13,10 +13,21 @@ const base=groups.flatMap(([brand,company,ns])=>ns.split('|').map(name=>({brand,
 const items=new Map(base.map(v=>[v.id,v]));
 const companies=new Map(groups.map(([id,c])=>[id,c]));
 companies.set('','Other');
-const fresh=()=>({rows:structuredClone(original),pool:[],edits:{}});
+const emptyRows=()=>original.map(([label,color])=>[label,color,[]]);
+const fresh=()=>({version:2,rows:emptyRows(),pool:[],edits:{}});
+function loadBoard(saved){
+ if(!saved?.rows?.length||!Array.isArray(saved.pool)||!saved.edits)return fresh();
+ // Clear only untouched defaults from the first release. Keep personal boards.
+ if(!saved.version&&!Object.keys(saved.edits).length){
+  const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+  if((same(saved.rows,original)&&!saved.pool.length)||
+     (same(saved.rows,emptyRows())&&same(saved.pool,refNames)))return fresh();
+ }
+ return {...saved,version:2}
+}
 const key='model-ranking-lh-1';
 let data=fresh(),undo=[],redo=[],lastSaved=true,toastTimer;
-try{const d=JSON.parse(localStorage.getItem(key));if(d?.rows?.length&&d.pool&&d.edits)data=d}catch{}
+try{data=loadBoard(JSON.parse(localStorage.getItem(key)))}catch{}
 function model(id){return data.edits[id]||items.get(id)}
 function all(){return [...new Set([...refNames,...Object.keys(data.edits),...items.keys()])]}
 function save(){try{localStorage.setItem(key,JSON.stringify(data));lastSaved=true}catch{lastSaved=false}}
@@ -194,13 +205,20 @@ function tier(index){
  if(old&&data.rows.length>1)form.append(button('Delete tier',()=>{dialog.close();change(()=>{data.pool.push(...old[2]);data.rows.splice(index,1)})},'danger','trash'));
  name.focus();name.select()
 }
-function loadPreset(blank){dialog.close();toggle(false);change(()=>{data.rows=structuredClone(original);data.pool=blank?[...refNames]:[];for(const id of refNames)delete data.edits[id];if(blank)data.rows.forEach(r=>r[2]=[])});toast(blank?'12 models ready to rank':'Original ranking restored')}
-$('start').onclick=()=>loadPreset(true);
+function loadPreset(blank){dialog.close();toggle(false);change(()=>{data.rows=structuredClone(original);data.pool=blank?[...refNames]:[];for(const id of refNames)delete data.edits[id];if(blank)data.rows.forEach(r=>r[2]=[])});toast(blank?'12 models ready to rank':'Example ranking loaded')}
+function clearBoard(){
+ dialog.close();toggle(false);
+ if(data.pool.length||data.rows.some(row=>row[2].length)){
+  change(()=>{data.pool=[];data.rows.forEach(row=>row[2]=[])});
+  toast('Board cleared · Undo to restore')
+ }
+}
+$('start').onclick=clearBoard;
 $('options').onclick=()=>{
  modal('Board settings',button('Rank the 12 original models',()=>loadPreset(true),'','layout-grid'),
- button('Restore Theo’s ranking',()=>loadPreset(false),'','restore'),
+ button('Load Theo’s ranking',()=>loadPreset(false),'','restore'),
  button('Move all models to Unranked',()=>{dialog.close();change(()=>{for(let r of data.rows)data.pool.push(...r[2].splice(0))})}),
- button('Clear board and keep tiers',()=>{dialog.close();change(()=>{data.pool=[];data.rows.forEach(r=>r[2]=[])})}),
+ button('Clear board and keep tiers',clearBoard),
  el('p','muted','Click a tier label to edit its color or position. Changes are saved in this browser. Press ⌘Z or Ctrl+Z to undo.'));form.className='tools'
 };
 $('newTier').onclick=()=>tier(-1);$('add').onclick=$('create').onclick=()=>edit();

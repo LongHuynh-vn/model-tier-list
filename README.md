@@ -2,9 +2,9 @@
 
 [Open the tier list](https://longhuynh-vn.github.io/model-tier-list/)
 
-Drag a model into a tier or select a card and choose a tier. Click a tier label to change its name, position or color. **Export PNG** saves the board without the controls.
+New boards start with seven empty tiers. Open **Model library** and drag a model into a tier or select a card and choose a tier. Click a tier label to change its name, position or color. **Export PNG** saves the board without the controls.
 
-- **Start fresh** moves the 12 example models to Unranked.
+- **Start fresh** clears all tiers and the Unranked tray while keeping tier labels, colors and custom models. Use Undo to restore the previous board. The 12-model example is available in **Board settings**.
 - **China 2026** opens 124 entries from 12 providers. Filter by month or provider, or select **Releases only** to hide previews, experiments and dated updates.
 - **Model library** opens the full catalog of 351 entries. Use **All 2026** for 214 entries from the year. **Add to Unranked** adds the filtered selection without moving ranked cards.
 
